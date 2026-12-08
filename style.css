@@ -1,22 +1,379 @@
-* {
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    background-color: #fcebeb;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2d2d2d;
+  background-color: #f5f7fa;
 }
 
-.container {
-    display: flex;
+/* ============================================================
+     NAVIGATION
+     ============================================================ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 60px;
+  background-color: #1a1a2e;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e2b96f;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #e2b96f;
+}
+
+/* ============================================================
+     HERO
+     ============================================================ */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  color: #fff;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: #aac4e0;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+/* ============================================================
+     BUTTONS
+     ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.6rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #e2b96f;
+  color: #1a1a2e;
+  border-color: #e2b96f;
+}
+
+.btn-primary:hover {
+  background-color: #c99e50;
+  border-color: #c99e50;
+}
+
+/* ============================================================
+     MAIN & SECTIONS
+     ============================================================ */
+.main-content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: 3.5rem 0;
+}
+
+.section-alt {
+  background-color: #eef1f7;
+  margin: 0 -1.5rem;
+  padding: 3.5rem 1.5rem;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #0f3460;
+  border-left: 4px solid #e2b96f;
+  padding-left: 0.75rem;
+}
+
+.section-text {
+  color: #555;
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+     BLOCKQUOTE
+     ============================================================ */
+.blockquote {
+  border-left: 4px solid #0f3460;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0 0;
+  background-color: #eef1f7;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: #444;
+}
+
+.blockquote-cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #888;
+  font-style: normal;
+}
+
+/* ============================================================
+     CARDS
+     ============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  border-top: 4px solid #e2b96f;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #0f3460;
+}
+
+.card-text {
+  font-size: 0.92rem;
+  color: #666;
+}
+
+/* ============================================================
+     INLINE CODE
+     ============================================================ */
+.inline-code {
+  background-color: #dde3f0;
+  color: #c0392b;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-family: "Courier New", monospace;
+  font-size: 0.88em;
+}
+
+/* ============================================================
+     LISTS
+     ============================================================ */
+.lists-wrapper {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.list-block {
+  flex: 1;
+  min-width: 200px;
+}
+
+.list-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f3460;
+  margin-bottom: 0.6rem;
+}
+
+.styled-list {
+  padding-left: 1.4rem;
+  color: #555;
+}
+
+.styled-list li {
+  margin-bottom: 0.4rem;
+}
+
+/* ============================================================
+     TABLE
+     ============================================================ */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.table-header {
+  background-color: #0f3460;
+  color: #fff;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-row td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #e8ecf2;
+}
+
+.table-row-alt td {
+  background-color: #f5f7fb;
+}
+
+.table-cell {
+  font-size: 0.92rem;
+  color: #444;
+}
+
+/* ============================================================
+     FORM
+     ============================================================ */
+.form-wrapper {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-label-inline {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid #cdd5e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #2d2d2d;
+  background-color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: #0f3460;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.12);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #0f3460;
+  cursor: pointer;
+}
+
+/* ============================================================
+     FOOTER
+     ============================================================ */
+.footer {
+  background-color: #1a1a2e;
+  color: #888;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-text {
+  font-size: 0.88rem;
+}
+
+/* ============================================================
+     RESPONSIVE
+     ============================================================ */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .lists-wrapper {
     flex-direction: column;
-    background-color: aqua;
-
-}
-
-p {
-    padding: 20px;
+    gap: 1.5rem;
+  }
 }
 
 
